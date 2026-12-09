@@ -1,0 +1,147 @@
+/*
+ * Intro amplop: empat sisi amplop (atas, bawah, kiri, kanan) menutupi layar,
+ * lalu bergeser keluar dan memperlihatkan sampul undangan di bawahnya.
+ * Seluruh animasi murni CSS, jadi langsung jalan sejak HTML pertama tampil.
+ *
+ * Urutan waktu (ubah bersama ENVELOPE_INTRO_MS di envelope-intro.tsx):
+ *   0.00s – 0.80s  amplop tertutup dengan segel
+ *   0.80s – 1.25s  segel menghilang
+ *   1.05s – 2.50s  sisi amplop terbuka
+ *   2.50s          lapisan intro disembunyikan
+ */
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  animation: intro-hide 0s linear 2.5s forwards;
+}
+
+.flap {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 4px 10px rgb(0 0 0 / 0.5));
+  animation-duration: 1.3s;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  animation-fill-mode: forwards;
+  will-change: transform;
+}
+
+/* Bidang kertas: ukuran penuh layar lalu dipotong, sehingga motif bunga
+   menyambung mulus antar sisi amplop. */
+.paper {
+  position: absolute;
+  inset: 0;
+  background-color: #6b1f33;
+  background-image: url("/envelope/floral.svg"), var(--flap-light);
+  background-size: 360px 360px, 100% 100%;
+  background-position: center, center;
+}
+
+.top {
+  animation-name: open-top;
+  animation-delay: 1.2s;
+}
+
+.top .paper {
+  --flap-light: linear-gradient(180deg, #82304a 0%, #5e1a2c 100%);
+  clip-path: polygon(1% 0, 99% 0, 50% 48%);
+}
+
+.bottom {
+  animation-name: open-bottom;
+  animation-delay: 1.2s;
+}
+
+.bottom .paper {
+  --flap-light: linear-gradient(0deg, #571627 0%, #74253a 100%);
+  clip-path: polygon(1% 100%, 99% 100%, 50% 52%);
+}
+
+.left {
+  animation-name: open-left;
+  animation-delay: 1.05s;
+}
+
+.left .paper {
+  --flap-light: linear-gradient(90deg, #631c2f 0%, #7d2b41 100%);
+  clip-path: polygon(0 0.6%, 45% 47.4%, 46.2% 50%, 45% 52.6%, 0 99.4%);
+}
+
+.right {
+  animation-name: open-right;
+  animation-delay: 1.05s;
+}
+
+.right .paper {
+  --flap-light: linear-gradient(270deg, #631c2f 0%, #7d2b41 100%);
+  clip-path: polygon(100% 0.6%, 55% 47.4%, 53.8% 50%, 55% 52.6%, 100% 99.4%);
+}
+
+.seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  margin: -38px 0 0 -38px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 30%, #ecd3a8 0%, #c6a477 55%, #8c6b42 100%);
+  box-shadow:
+    0 6px 16px rgb(0 0 0 / 0.45),
+    inset 0 0 0 3px rgb(255 255 255 / 0.18),
+    inset 0 -3px 6px rgb(0 0 0 / 0.25);
+  color: #641d32;
+  font-family: var(--font-cormorant), serif;
+  font-size: 22px;
+  font-style: italic;
+  font-weight: 600;
+  animation: seal-out 0.45s ease-in 0.8s forwards;
+}
+
+@keyframes open-top {
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes open-bottom {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes open-left {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes open-right {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes seal-out {
+  to {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes intro-hide {
+  to {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
+}

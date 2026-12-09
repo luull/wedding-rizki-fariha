@@ -28,7 +28,8 @@ export function OpeningCover({ guestName }: { guestName: Promise<string | null> 
       )}
 
       {/* Semua isi sampul dalam satu kolom di tengah, tanpa celah kosong di antaranya. */}
-      <div className="relative z-10 flex max-w-md animate-editorial-in flex-col items-center gap-gutter-lg text-center">
+      {/* Delay 1.7s: muncul saat amplop (EnvelopeIntro) sedang terbuka. */}
+      <div className="relative z-10 flex max-w-md animate-editorial-in flex-col items-center gap-gutter-lg text-center [animation-delay:1.7s]">
         {/* Monogram */}
         <div className="flex h-16 w-16 items-center justify-center rounded-full border border-champagne-gold">
           <span className="font-display text-title-lg text-warm-ivory italic">{MONOGRAM}</span>

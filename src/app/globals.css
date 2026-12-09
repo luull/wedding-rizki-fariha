@@ -102,7 +102,8 @@
   --ease-surface-enter: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
 
-  --animate-editorial-in: fade-in-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  /* `both`: elemen tetap tersembunyi selama animation-delay (dipakai sampul untuk menunggu intro amplop). */
+  --animate-editorial-in: fade-in-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 
   @keyframes fade-in-up {
     from {

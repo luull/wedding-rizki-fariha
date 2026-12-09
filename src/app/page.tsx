@@ -1,6 +1,7 @@
 import { ClosingSection } from "@/components/invitation/closing-section";
 import { CountdownSection } from "@/components/invitation/countdown-section";
 import { CoupleSection } from "@/components/invitation/couple-section";
+import { EnvelopeIntro } from "@/components/invitation/envelope-intro";
 import { EventDetailsSection } from "@/components/invitation/event-details-section";
 import { GallerySection } from "@/components/invitation/gallery-section";
 import { GiftSection } from "@/components/invitation/gift-section";
@@ -21,6 +22,7 @@ export default function InvitationPage({ searchParams }: PageProps<"/">) {
 
   return (
     <MusicProvider>
+      <EnvelopeIntro />
       <OpeningCover guestName={guestName} />
       <SiteHeader />
       <MusicToggle />

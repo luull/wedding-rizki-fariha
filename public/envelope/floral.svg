@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="360" height="360" viewBox="0 0 360 360">
+  <!-- Ornamen bunga untuk tekstur amplop. Efek timbul dari tiga lapis garis:
+       bayangan (geser kanan-bawah), sorotan (geser kiri-atas), dan garis utama. -->
+  <defs>
+    <g id="petal">
+      <path d="M0 0 C -15 -9 -16 -30 0 -38 C 16 -30 15 -9 0 0 Z"/>
+      <path d="M0 -6 L0 -26"/>
+    </g>
+    <g id="flower">
+      <use xlink:href="#petal"/>
+      <use xlink:href="#petal" transform="rotate(72)"/>
+      <use xlink:href="#petal" transform="rotate(144)"/>
+      <use xlink:href="#petal" transform="rotate(216)"/>
+      <use xlink:href="#petal" transform="rotate(288)"/>
+      <g transform="rotate(36) scale(.55)">
+        <use xlink:href="#petal"/>
+        <use xlink:href="#petal" transform="rotate(72)"/>
+        <use xlink:href="#petal" transform="rotate(144)"/>
+        <use xlink:href="#petal" transform="rotate(216)"/>
+        <use xlink:href="#petal" transform="rotate(288)"/>
+      </g>
+      <circle r="6"/>
+      <circle r="2.2"/>
+    </g>
+    <g id="leaf">
+      <path d="M0 0 C 9 -12 29 -14 44 0 C 29 14 9 12 0 0 Z"/>
+      <path d="M3 0 L38 0"/>
+      <path d="M13 0 L20 -6 M23 0 L30 -6 M13 0 L20 6 M23 0 L30 6"/>
+    </g>
+    <g id="bud">
+      <path d="M0 0 C -6 -7 -5 -16 0 -21 C 5 -16 6 -7 0 0 Z"/>
+      <path d="M-5 -3 L0 3 L5 -3"/>
+    </g>
+    <g id="art" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Sulur utama diagonal; ujungnya bersambung dengan tile di sebelahnya. -->
+      <path d="M10 350 C 70 300 110 236 150 192 S 250 92 350 10"/>
+      <use xlink:href="#flower" transform="translate(150 192) scale(1.55)"/>
+      <use xlink:href="#leaf" transform="translate(40 330) rotate(-100) scale(.8)"/>
+      <use xlink:href="#leaf" transform="translate(300 52) rotate(-170) scale(.75)"/>
+      <use xlink:href="#leaf" transform="translate(84 286) rotate(-150) scale(.95)"/>
+      <use xlink:href="#leaf" transform="translate(104 258) rotate(-15) scale(.85)"/>
+      <use xlink:href="#leaf" transform="translate(236 112) rotate(-120) scale(.85)"/>
+      <use xlink:href="#leaf" transform="translate(262 92) rotate(-5) scale(.8)"/>
+      <use xlink:href="#bud" transform="translate(320 34) rotate(-130) scale(.9)"/>
+
+      <!-- Cabang kanan bawah -->
+      <path d="M214 132 C 244 160 262 200 286 228"/>
+      <use xlink:href="#flower" transform="translate(290 234) scale(.8)"/>
+      <use xlink:href="#leaf" transform="translate(246 168) rotate(40) scale(.7)"/>
+      <use xlink:href="#bud" transform="translate(262 196) rotate(-60) scale(.75)"/>
+
+      <!-- Ranting kiri atas -->
+      <path d="M34 120 C 50 96 52 72 46 50"/>
+      <use xlink:href="#flower" transform="translate(44 46) scale(.7)"/>
+      <use xlink:href="#leaf" transform="translate(48 94) rotate(-25) scale(.65)"/>
+      <use xlink:href="#bud" transform="translate(34 124) rotate(200) scale(.8)"/>
+
+      <!-- Bunga kecil kanan bawah -->
+      <path d="M200 340 C 214 316 236 300 262 296"/>
+      <use xlink:href="#flower" transform="translate(196 344) scale(.55)"/>
+      <use xlink:href="#leaf" transform="translate(228 308) rotate(-35) scale(.6)"/>
+      <use xlink:href="#bud" transform="translate(264 296) rotate(80) scale(.7)"/>
+    </g>
+  </defs>
+  <use xlink:href="#art" transform="translate(1.3 1.6)" stroke="#2a0711" stroke-opacity=".6"/>
+  <use xlink:href="#art" transform="translate(-.9 -.9)" stroke="#ffdbe2" stroke-opacity=".2"/>
+  <use xlink:href="#art" stroke="#9c445b" stroke-opacity=".6"/>
+</svg>
